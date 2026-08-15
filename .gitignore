@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# OS
+.DS_Store
+
+# Data (keep raw pulls out of git if large; comment out if you want them tracked)
+# data/raw/*
+# data/processed/*
+
+# SQLite db file (regenerate from scripts instead of tracking binary)
+*.db
+*.sqlite
+
+# Excel/Tableau temp files
+~$*.xlsx
+*.twbx.lock
