@@ -65,14 +65,27 @@ pip install -r requirements.txt
 cp .env.example .env        # then add your FMP API key
 python scripts/fetch_data.py
 python scripts/load_to_db.py
+python scripts/compute_liquidity_ratios.py
 ```
 
 This pulls 5 years of annual income statement, balance sheet, and cash flow
 data for all 8 tickers into `data/raw/` as JSON (24 API calls total — well
-within the free tier's daily limit), then loads it into a normalized SQLite
+within the free tier's daily limit), loads it into a normalized SQLite
 database at `data/processed/financials.db` using the schema in
-`sql/schema.sql`. The `.db` file itself isn't tracked in git — it's a
-generated artifact, regenerate it locally by re-running both scripts.
+`sql/schema.sql`, then computes liquidity ratios and exports them to
+`data/processed/liquidity_ratios.csv`. The `.db` file itself isn't tracked
+in git — it's a generated artifact, regenerate it locally by re-running the
+scripts in order.
+
+## Ratios & Metrics
+
+Formulas used are documented as SQL comments in `sql/*.sql`, and duplicated
+here as a running reference as they're added.
+
+**Liquidity**
+- Current Ratio = Total Current Assets / Total Current Liabilities
+- Quick Ratio = (Total Current Assets − Inventory) / Total Current Liabilities
+- Working Capital = Total Current Assets − Total Current Liabilities
 
 ## Project Structure
 
@@ -118,4 +131,3 @@ means, not just what was computed.
 ## Disclaimer
 
 Built for educational and portfolio purposes. Not investment advice.
-# healthcare-sector-financial-analyzer
