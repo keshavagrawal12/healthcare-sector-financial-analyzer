@@ -1,14 +1,3 @@
-"""
-Day 6 — Leverage & Efficiency Ratios
-
-Runs sql/leverage_efficiency_ratios.sql against the SQLite database and
-exports the full result to data/processed/leverage_efficiency_ratios.csv.
-Also prints a most-recent-year summary per ticker to the console.
-
-Usage:
-    python scripts/compute_leverage_efficiency_ratios.py
-"""
-
 import sqlite3
 import csv
 from pathlib import Path

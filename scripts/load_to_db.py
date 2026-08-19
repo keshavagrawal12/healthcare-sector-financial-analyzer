@@ -1,20 +1,3 @@
-"""
-Day 3 — Load raw FMP JSON into SQLite
-
-Reads the JSON files pulled by scripts/fetch_data.py (data/raw/) and loads
-them into a normalized SQLite database at data/processed/financials.db,
-using the schema in sql/schema.sql.
-
-Usage:
-    python scripts/load_to_db.py
-
-Note: FMP occasionally renames JSON fields between API versions. This
-script tries a couple of common field-name variants for each column, but
-if a column comes back all NULL after loading, open one of the raw JSON
-files in data/raw/ and check the actual key names, then add the correct
-key to the relevant g(...) call below.
-"""
-
 import json
 import sqlite3
 from pathlib import Path
