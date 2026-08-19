@@ -1,3 +1,15 @@
+"""
+Day 5 — Profitability Ratios
+
+Runs sql/profitability_ratios.sql against the SQLite database and exports
+the full result to data/processed/profitability_ratios.csv. Also prints a
+most-recent-year summary per ticker to the console, to eyeball outliers
+before writing up findings in NOTES.md.
+
+Usage:
+    python scripts/compute_profitability_ratios.py
+"""
+
 import sqlite3
 import csv
 from pathlib import Path

@@ -1,3 +1,20 @@
+"""
+Day 3 — Load raw FMP JSON into SQLite
+
+Reads the JSON files pulled by scripts/fetch_data.py (data/raw/) and loads
+them into a normalized SQLite database at data/processed/financials.db,
+using the schema in sql/schema.sql.
+
+Usage:
+    python scripts/load_to_db.py
+
+Note: FMP occasionally renames JSON fields between API versions. This
+script tries a couple of common field-name variants for each column, but
+if a column comes back all NULL after loading, open one of the raw JSON
+files in data/raw/ and check the actual key names, then add the correct
+key to the relevant g(...) call below.
+"""
+
 import json
 import sqlite3
 from pathlib import Path
@@ -56,8 +73,9 @@ def main():
             cur.execute(
                 """INSERT OR REPLACE INTO income_statement
                    (ticker, fiscal_year, period, revenue, cost_of_revenue,
-                    gross_profit, operating_income, ebitda, net_income, eps)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    gross_profit, operating_income, interest_expense,
+                    ebitda, net_income, eps)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     ticker,
                     g(rec, "calendarYear", "fiscalYear"),
@@ -66,6 +84,7 @@ def main():
                     g(rec, "costOfRevenue"),
                     g(rec, "grossProfit"),
                     g(rec, "operatingIncome"),
+                    g(rec, "interestExpense"),
                     g(rec, "ebitda"),
                     g(rec, "netIncome"),
                     g(rec, "eps", "epsdiluted"),

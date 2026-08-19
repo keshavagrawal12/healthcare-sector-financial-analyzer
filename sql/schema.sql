@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS income_statement (
     cost_of_revenue     REAL,
     gross_profit        REAL,
     operating_income    REAL,
+    interest_expense    REAL,
     ebitda              REAL,
     net_income          REAL,
     eps                 REAL,

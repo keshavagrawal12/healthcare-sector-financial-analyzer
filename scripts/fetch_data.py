@@ -1,3 +1,17 @@
+"""
+Day 2 — Data Pull
+
+Pulls annual income statement, balance sheet, and cash flow statement
+data from the Financial Modeling Prep (FMP) API for every ticker in the
+sector, and saves the raw JSON responses to data/raw/.
+
+Usage:
+    python scripts/fetch_data.py
+
+Requires:
+    - FMP_API_KEY set in a .env file at the project root (copy .env.example)
+    - `pip install -r requirements.txt`
+"""
 
 import os
 import json

@@ -67,16 +67,17 @@ python scripts/fetch_data.py
 python scripts/load_to_db.py
 python scripts/compute_liquidity_ratios.py
 python scripts/compute_profitability_ratios.py
+python scripts/compute_leverage_efficiency_ratios.py
 ```
 
 This pulls 5 years of annual income statement, balance sheet, and cash flow
 data for all 8 tickers into `data/raw/` as JSON (24 API calls total — well
 within the free tier's daily limit), loads it into a normalized SQLite
 database at `data/processed/financials.db` using the schema in
-`sql/schema.sql`, then computes liquidity and profitability ratios and
-exports each to its own CSV in `data/processed/`. The `.db` file itself
-isn't tracked in git — it's a generated artifact, regenerate it locally by
-re-running the scripts in order.
+`sql/schema.sql`, then computes liquidity, profitability, and leverage/
+efficiency ratios and exports each to its own CSV in `data/processed/`. The
+`.db` file itself isn't tracked in git — it's a generated artifact,
+regenerate it locally by re-running the scripts in order.
 
 ## Ratios & Metrics
 
@@ -94,6 +95,16 @@ here as a running reference as they're added.
 - Net Margin = Net Income / Revenue
 - ROE = Net Income / Total Equity
 - ROA = Net Income / Total Assets
+
+**Leverage & Efficiency**
+- Debt-to-Equity = Total Debt / Total Equity
+- Interest Coverage = Operating Income / Interest Expense
+- Asset Turnover = Revenue / Total Assets
+- Receivables Turnover = Revenue / Net Receivables
+- Inventory Turnover = Cost of Revenue / Inventory
+
+*(Turnover ratios use year-end balances rather than year-average balances —
+a stated simplification, not an oversight.)*
 
 ## Project Structure
 
